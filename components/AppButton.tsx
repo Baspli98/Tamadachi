@@ -3,11 +3,11 @@ import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 
 type AppButtonProps = {
   title: string;
-  onPress: () => void;
+  onPress?: () => void;
   disabled?: boolean;
 };
 
-export function AppButton({ title, onPress, disabled = false }: AppButtonProps) {
+export default function AppButton({ title, onPress, disabled = false }: AppButtonProps) {
   return (
     <TouchableOpacity
       style={[styles.button, disabled && styles.disabled]}
