@@ -1,7 +1,24 @@
 # Tamadachi
-Mit Tamadachi kannst du dich und deiner Liebsten Person verbinden in dem ihr euch um gegenseitige Pixel Avatare des jeweils anderen kümmert. <br>
+Mit **Tamadachi** kannst du dich und deine Liebsten Person verbinden, indem ihr euch um **gegenseitige Pixel-Avatare** kümmert. Jede Interaktion symbolisiert Aufmerksamkeit, Fürsorge, Beteiligung und Nähe im Alltag. <br>
 <br>
-Tamadachi besteht aus den beiden japanischen Wörtern Tamagotchi (Tamago = Ei; Uotchi = Uhr) und Tomodachi (Freund).
+Tamadachi besteht aus den beiden japanischen Wörtern: <br>
+1. Tamagotchi (Tamago = Ei, Uotchi = Uhr) – das digitale Wesen, um das man sich kümmert
+2. Tomodachi (Freund).
+
+Somit entsteht die Idee seine Partner- oder Freundschaft als digitalen Begleiter immer dabei zu haben.
+
+## Kernfunktionalitäten
+|                                           |                                                                                                                                                                                                 |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Verbindung mit einer nahestehenden Person | Über einen Einladungs-Code verbindet ihr euch miteinander. Die App ist für romantische wie auch platonische Beziehungen gedacht                                                                 |
+| Pixel-Avatare                             | Erstelle deinen eigenen Pixel-Avatar, der bei deinem Gegenüber leben wird                                                                                                                       |
+| Liebevolle Mikro-Interaktionen            | Versende kleine Aufmerksamkeiten anstatt lange Nachrichten zu tippen: <br>- Erinnerungen (z.B. genug trinken, pausen)<br>- Zuneigungen (Umarmungen, Küsse)<br>                                  |
+| Sanfte Rückmeldungen                      | Erhalte Rückmeldungen von deinem Avatar                                                                                                                                                         |
+| Nähe ohne Kommunikationsdruck             | Tamadachi ergänzt klassische Nachrichten, ersetzt sie aber nicht. Die App schafft eine spielerische Möglichkeit, Zuneigung zu zeigen, selbst wenn wenig Zeit oder Energie für Gespräche da ist. |
+
+## Architektur der App - TODO
+
+
 ## Setup zum selbst hosten oder entwickeln
 1. Klone das Github Projekt
    ```shell
@@ -16,7 +33,7 @@ Tamadachi besteht aus den beiden japanischen Wörtern Tamagotchi (Tamago = Ei; U
    # Rückgabe sollte beispielsweise so aussehen: v22.16.0
    ```
 3. Installiere die [Expo Go App](https://www.expo.dev/go) und befolge die nötigen Installationsschritte auf der Webseite für die gewünschte Plattform.
-4. Installiere Expo mit npm
+4. Installiere Expo und dependencies aus der [package-lock.json](./package-lock.json) mit npm 
    ```shell
    npm install expo
    ```
@@ -93,6 +110,26 @@ git branch
 # Löscht bestimmten Branch (lokal)
 git branch -d <branchname>
 ```
+
+# Technologien - TODO
+| Frontend     |
+| ------------ |
+| React Native |
+| React Native |
+| React Native |
+| React Native |
+| React Native |
+| React Native |
+
+| Backend      |
+| ------------ |
+| React Native |
+| React Native |
+| React Native |
+| React Native |
+| React Native |
+| React Native |
+
 
 # Mobile Computing
 Dieses Projekt wurde im Rahmen des Moduls Mobile Computing im Studiengang Mensch-Technik-Interaktion der Hochschule Ruhr West entwickelt.
