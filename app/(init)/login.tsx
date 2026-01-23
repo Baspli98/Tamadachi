@@ -61,7 +61,7 @@ export default function Login() {
           </Pressable>
         </View>
 
-        <Link href={mode === "login" ? "/FinalHome" : "/Avatar"} push asChild >
+        <Link href={mode === "login" ? "../home" : "../[userName]/avatar"} push asChild >
           <AppButton
             title={mode === 'login' ? 'Login' : 'Registrieren'}
           />
