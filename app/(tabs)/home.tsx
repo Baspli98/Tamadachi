@@ -4,7 +4,7 @@ import AppButton from '@/components/AppButton';
 import AppText from '@/components/AppText';
 import { Link } from 'expo-router';
 
-export default function FinalHome() {
+export default function Home() {
 
   // <TODO>If user !isPaired return this view</TODO>
   // return (

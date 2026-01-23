@@ -3,12 +3,13 @@ import { Link } from 'expo-router';
 
 import AppButton from '@/components/AppButton';
 
+//TODO: if user comes from settings load settings view (Break Up), otherwise insert init view
 export default function CodeGenerator() {
 
   return (
     <View style={styles.container}>
       {/* Button unten */}
-      <Link href="/FinalHome" push asChild>
+      <Link href="../(tabs)/home" push asChild>
         <AppButton
           title="Weiter"
         />

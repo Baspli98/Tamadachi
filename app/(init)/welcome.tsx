@@ -4,17 +4,19 @@ import { Link } from 'expo-router';
 import AppButton from '@/components/AppButton';
 import AppText from '@/components/AppText';
 
-export default function Home() {
+export default function Welcome() {
+
+  
 
   return (
     <View style={styles.container}>
       {/* Titel oben */}
-      <AppText variant="title" style={styles.title}>
+      <AppText variant="title" style={styles.container}>
         Herzlich Willkommen!
       </AppText>
 
       {/* Button unten */}
-      <Link href="/Login" push asChild>
+      <Link href="./login" push asChild>
         <AppButton
           title="Starte mit der Einrichtung"
         />
