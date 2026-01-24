@@ -1,10 +1,12 @@
-import { View, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import AppButton from '@/components/AppButton';
 import AppText from '@/components/AppText';
-import { Link } from 'expo-router';
+import InteractionModal from '@/components/InteractionModal';
 
 export default function Home() {
+  const [modalVisible, setModalVisible] = useState(false);
 
   // <TODO>If user !isPaired return this view</TODO>
   // return (
@@ -22,29 +24,35 @@ export default function Home() {
 
   return (
     <View style={styles.container}>
-      {/* platzhalter interaktionen */}
-      <AppButton title="1" onPress={() => { }} />
-      <AppButton title="2" onPress={() => { }} />
-      <AppButton title="3" onPress={() => { }} />
+
+      {/* Platzhalter für Benutzerinteraktionen */}
+      <View style={styles.animationContainer}>
+        <AppText variant="subtitle">
+          Hier Animation
+        </AppText>
+      </View>
+
+      <View style={styles.buttonContainer}>
+        <AppButton title="Interaktionen" onPress={() => setModalVisible(true)} />
+      </View>
+
+        <InteractionModal visible={modalVisible} onClose={() => setModalVisible(false)} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 72,
-    marginTop: 500,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '700',
-    textAlign: 'center',
-    marginBottom: 16,
-  },
-  button: {
     flex: 1,
-    marginHorizontal: 4,
+    paddingHorizontal: 24,
+    paddingVertical: 32,
+  },
+  animationContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  buttonContainer: {
+    marginBottom: 16,
   },
 });
