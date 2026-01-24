@@ -1,26 +1,32 @@
-import { View, Text, Pressable } from "react-native";
 import { useRouter } from "expo-router";
+
+import ScreenLayout from "@/components/ScreenLayout";
+import SettingsItem from "@/components/SettingsItem";
 
 export default function GeneralSettings() {
   const router = useRouter();
 
   return (
-    <View>
-      <Pressable onPress={() => router.push("./settings/profile")}>
-        <Text>Profil</Text>
-      </Pressable>
+    <ScreenLayout>
+      <SettingsItem
+        title="Profil"
+        onPress={() => router.push('./settings/profile')}
+      />
 
-      <Pressable onPress={() => router.push("./settings/connection")}>
-        <Text>Verbindung verwalten</Text>
-      </Pressable>
+      <SettingsItem
+        title="Verbindung verwalten"
+        onPress={() => router.push('./settings/connection')}
+      />
 
-      <Pressable onPress={() => router.push("./settings/background")}>
-        <Text>Hintergrund</Text>
-      </Pressable>
+      <SettingsItem
+        title="Hintergrund"
+        onPress={() => router.push('./settings/background')}  
+      />
 
-      <Pressable onPress={() => router.push("./settings/impressum")}>
-        <Text>Impressum</Text>
-      </Pressable>
-    </View>
-  );
+      <SettingsItem
+        title="Impressum"
+        onPress={() => router.push('./settings/impressum')}
+      />
+    </ScreenLayout>
+  );  
 }
