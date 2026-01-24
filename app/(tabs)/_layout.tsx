@@ -1,5 +1,5 @@
-import { Tabs } from "expo-router";
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Tabs } from "expo-router";
 
 export default function RootLayout() {
     return (
@@ -28,7 +28,7 @@ export default function RootLayout() {
             <Tabs.Screen
                 name="generalSettings"
                 options={{
-                    title: 'Settings',
+                    title: 'Einstellungen',
                     tabBarIcon: ({ color, focused }) => (
                         <Ionicons name={focused ? 'settings' : 'settings-outline'} color={color} size={28} />
                     ),
