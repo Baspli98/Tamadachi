@@ -10,22 +10,22 @@ export default function GeneralSettings() {
     <ScreenLayout>
       <SettingsItem
         title="Profil"
-        onPress={() => router.push('./settings/profile')}
+        onPress={() => router.push('../(settings)/profile')}
       />
 
       <SettingsItem
         title="Verbindung verwalten"
-        onPress={() => router.push('./settings/connection')}
+        onPress={() => router.push('../(settings)/connection')}
       />
 
       <SettingsItem
         title="Hintergrund"
-        onPress={() => router.push('./settings/background')}  
+        onPress={() => router.push('../(settings)/background')}  
       />
 
       <SettingsItem
         title="Impressum"
-        onPress={() => router.push('./settings/impressum')}
+        onPress={() => router.push('../(settings)/impressum')}
       />
     </ScreenLayout>
   );  
