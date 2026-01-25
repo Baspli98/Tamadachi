@@ -5,8 +5,7 @@ export default function RootLayout() {
   return (
     <Stack>
       <Stack.Screen name="welcome" options={{ headerShown: false }} />
-      {/* <Stack.Screen name="(init)" options={{ headerShown: false }} /> */}
-      {/* <Stack.Screen name="+not-found" options={{}} /> */}
+      <Stack.Screen name="login" options={{ headerShown: true }} />
     </Stack>
   );
 }

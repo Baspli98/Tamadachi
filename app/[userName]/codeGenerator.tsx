@@ -6,10 +6,10 @@ import AppButton from '@/components/AppButton';
 import AppText from '@/components/AppText';
 import ScreenLayout from '@/components/ScreenLayout';
 
-//TODO: if user comes from settings load settings view (Break Up), otherwise insert init view
 export default function CodeGenerator() {
   const { mode } = useLocalSearchParams<{ mode?: string }>();
 
+  console.log("Auth State Changed:", mode);
   const isSetup = mode === 'setup';
 
   return (
