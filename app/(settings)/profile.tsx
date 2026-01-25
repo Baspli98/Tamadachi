@@ -1,12 +1,37 @@
 import { router } from 'expo-router';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TextInput, TouchableOpacity, Vibration, View } from 'react-native';
 
 import AppButton from '@/components/AppButton';
 import AppText from '@/components/AppText';
 import ScreenLayout from '@/components/ScreenLayout';
 import { auth } from '@/FirebaseConfig';
 
+import { Audio } from 'expo-av';
+import * as Haptics from 'expo-haptics';
+
 export default function Profile() {
+    const handleSignOutFeedback = async () => {
+        try {
+            // vibration
+            Vibration.vibrate(200);
+            await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+
+            // eigenen sound einfügen
+            const { sound } = await Audio.Sound.createAsync(
+                require('../../assets/sounds/signout-sound.mp3')
+            );
+            await sound.playAsync();
+
+        } catch (error) {
+            console.log('Error during sign-out feedback:', error);
+        }
+    };
+
+    const handleSignOut = async () => {
+        await auth.signOut();
+        await handleSignOutFeedback();
+    };
+
     return (
         <ScreenLayout>
             <TouchableOpacity style={styles.back} onPress ={() => router.back()}>
@@ -36,7 +61,7 @@ export default function Profile() {
 
                 <AppButton
                     title="Abmelden"
-                    onPress={() => auth.signOut()}
+                    onPress={handleSignOut}
                 />
             </View>
         </ScreenLayout>
