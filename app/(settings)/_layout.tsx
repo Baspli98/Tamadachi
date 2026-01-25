@@ -12,6 +12,7 @@ export default function SettingsLayout() {
       <Stack.Screen name="profile" options={{ title: "Profil" }} />
       <Stack.Screen name="connection" options={{ title: "Verbindung verwalten" }} />
       <Stack.Screen name="background" options={{ title: "Hintergrund Einstellungen" }} />
+      <Stack.Screen name="sensor" options={{ title: "Sensoren" }} />
       <Stack.Screen name="impressum" options={{ title: "Impressum" }} />
     </Stack>
   );

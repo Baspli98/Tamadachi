@@ -24,6 +24,11 @@ export default function GeneralSettings() {
       />
 
       <SettingsItem
+        title="Sensoren"
+        onPress={() => router.push('../(settings)/sensor')}  
+      />
+
+      <SettingsItem
         title="Impressum"
         onPress={() => router.push('../(settings)/impressum')}
       />
