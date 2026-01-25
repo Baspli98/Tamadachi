@@ -1,8 +1,8 @@
-import { View, StyleSheet, Text, TextInput, Pressable } from 'react-native';
+import { auth } from '@/FirebaseConfig';
+import { router } from 'expo-router';
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import { useState } from 'react';
-import { Link, router } from 'expo-router';
-import { auth } from '@/FirebaseConfig'
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth'
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import AppButton from '@/components/AppButton';
 
@@ -16,8 +16,16 @@ export default function Login() {
       const user = await signInWithEmailAndPassword(auth, email, password)
       if (user) router.replace('../(tabs)');
     } catch (error: any) {
-      console.log(error)
-      alert('Sign in failed: ' + error.message);
+      if(error.code === 'auth/invalid-email') {
+        alert('Die E-Mail-Adresse ist ungültig.');
+        return;
+      } else if(error.code === 'auth/invalid-credential') {
+        alert('Das Passwort ist falsch.');
+        return;
+      } else {
+        console.log(error)
+        alert('Login fehlgeschlagen, überprüfe deine Internetverbindung und versuche es erneut');
+      }
     }
   }
 
@@ -26,8 +34,19 @@ export default function Login() {
       const user = await createUserWithEmailAndPassword(auth, email, password)
       if (user) router.push({ pathname: '/[userName]/codeGenerator', params: { userName: 'me', mode: 'setup' } });
     } catch (error: any) {
-      console.log(error)
-      alert('Sign in failed: ' + error.message);
+      if(error.code === 'auth/invalid-email') {
+        alert('Die E-Mail-Adresse ist ungültig.');
+        return;
+      } else if(error.code === 'auth/email-already-exists') {
+        alert('Die E-Mail-Adresse ist bereits vergeben.');
+        return;
+      } else if(error.code === 'auth/weak-password') {
+        alert('Das Passwort muss mindestens 6 Zeichen haben.');
+        return;
+      } else {
+        console.log(error)
+        alert('Registrierung fehlgeschlagen, überprüfe deine Internetverbindung und versuche es erneut');
+      }
     }
   }
 
