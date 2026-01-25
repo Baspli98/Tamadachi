@@ -1,42 +1,70 @@
 import { View, StyleSheet, Text, TextInput, Pressable } from 'react-native';
 import { useState } from 'react';
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
+import { auth } from '@/FirebaseConfig'
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth'
 
 import AppButton from '@/components/AppButton';
 
 export default function Login() {
   const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const signIn = async () => {
+    try {
+      const user = await signInWithEmailAndPassword(auth, email, password)
+      if (user) router.replace('../(tabs)');
+    } catch (error: any) {
+      console.log(error)
+      alert('Sign in failed: ' + error.message);
+    }
+  }
+
+  const signUp = async () => {
+    try {
+      const user = await createUserWithEmailAndPassword(auth, email, password)
+      if (user) router.push({ pathname: '/[userName]/codeGenerator', params: { userName: 'me', mode: 'setup' } });
+    } catch (error: any) {
+      console.log(error)
+      alert('Sign in failed: ' + error.message);
+    }
+  }
 
   return (
     <View style={styles.container}>
 
       {/* Formular */}
       <View style={styles.form}>
-        {mode === 'register' && (
+        {/* {mode === 'register' && (
           <TextInput
             placeholder="Benutzername"
             style={styles.input}
           />
-        )}
+        )} */}
 
         <TextInput
-          placeholder={mode === 'login' ? 'Benutzername oder E-Mail' : 'E-Mail'}
+          placeholder={'E-Mail'}
           style={styles.input}
+          value={email} 
+          onChangeText={setEmail}
         />
 
         <TextInput
           placeholder="Passwort"
           secureTextEntry
           style={styles.input}
+          value={password} 
+          onChangeText={setPassword}
         />
 
-        {mode === 'register' && (
+        {/* {mode === 'register' && (
           <TextInput
             placeholder="Passwort wiederholen"
             secureTextEntry
             style={styles.input}
           />
-        )}
+        )} */}
 
         {mode === 'login' && (
           <Pressable>
@@ -61,11 +89,10 @@ export default function Login() {
           </Pressable>
         </View>
 
-        <Link href={mode === "login" ? "../home" : "../[userName]/avatar"} push asChild >
-          <AppButton
-            title={mode === 'login' ? 'Login' : 'Registrieren'}
-          />
-        </Link>
+        <AppButton
+          title={mode === 'login' ? 'Login' : 'Registrieren'}
+          onPress={mode === 'login' ? signIn : signUp}
+        />
       </View>
 
       {/* Zurück */}

@@ -1,22 +1,25 @@
 import { Stack } from 'expo-router';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 
-// SplashScreen.preventAutoHideAsync();
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  // const [loaded] = useFonts({
-  //   SpaceMono: require('../assets/fonts/PixelifySans-VariableFont_wght.ttf'),
-  // });
+  const [loaded] = useFonts({
+    SpaceMono: require('../assets/fonts/PixelifySans-VariableFont_wght.ttf'),
+  });
 
-  // useEffect(() => {
-  //   if (loaded) {
-  //     SplashScreen.hide();
-  //   }
-  // }, [loaded]);
+  useEffect(() => {
+    if (loaded) {
+      SplashScreen.hide();
+    }
+  }, [loaded]);
 
-  // if (!loaded) {
-  //   return null;
-  // }
+  if (!loaded) {
+    return null;
+  }
 
   return (
     <>
@@ -27,7 +30,7 @@ export default function RootLayout() {
         <Stack.Screen name="(settings)" options={{ headerShown: false }} />
         <Stack.Screen name="+not-found" options={{}} />
       </Stack>
-      <StatusBar style="dark" />
+      {/* <StatusBar style="dark" /> */}
     </>
   );
 }

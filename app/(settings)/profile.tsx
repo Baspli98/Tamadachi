@@ -1,12 +1,16 @@
 import { View, StyleSheet } from 'react-native';
 import { Link } from 'expo-router';
 
+import AppButton from '@/components/AppButton';
+import { auth } from '@/FirebaseConfig';
+
 export default function Profile() {
     return (
         <View style={styles.container}>
-            <Link href="./" style={styles.button}>
-                Reload Home Screen
-            </Link>
+            <AppButton
+                title={'Abmelden'}
+                onPress={() => auth.signOut()}
+            />
         </View>
     );
 }
