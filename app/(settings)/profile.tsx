@@ -38,11 +38,9 @@ export default function Profile() {
 
     const handleSignOutFeedback = async () => {
         try {
-            // vibration
             Vibration.vibrate(200);
             await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
-            // eigenen sound einfügen
             const { sound } = await Audio.Sound.createAsync(
                 require('../../assets/sounds/signout-sound.mp3')
             );

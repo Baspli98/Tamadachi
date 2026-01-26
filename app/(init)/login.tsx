@@ -100,7 +100,7 @@ export default function Login() {
         createdAt: new Date(),
       });
 
-      router.push('/[userName]/codeGenerator');
+      router.push({ pathname: '/[userName]/codeGenerator', params: { userName: username, inviteCode: inviteCode }});
     } catch (error: any) {
       console.log(error);
       alert('Registrierung fehlgeschlagen.');
