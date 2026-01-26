@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ImageSourcePropType, StyleSheet, View } from 'react-native';
 
 import AppButton from '@/components/AppButton';
 import InteractionModal from '@/components/InteractionModal';
@@ -9,11 +9,15 @@ import GPSMap from '@/components/GPSMap';
 import { Direction } from '@/constants/Directions';
 import { AnimationType } from '@/constants/Animations';
 import { getRandomAnimationState } from '@/utils/randomizeAnimation';
+import InteractionPicker from '@/components/InteractionPicker';
+import InteractionList from '@/components/InteractionList';
+import CircleButton from '@/components/CircleButton';
 
 export default function Home() {
-  const [modalVisible, setModalVisible] = useState(false);
+  const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const [direction, setDirection] = useState<Direction>("down");
   const [animation, setAnimation] = useState<AnimationType>("standing");
+  const [pickedInteraction, setPickedInteraction] = useState<ImageSourcePropType | undefined>(undefined);
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -34,6 +38,14 @@ export default function Home() {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
+
+  const onSendInteraction = () => {
+    setIsModalVisible(true);
+  };
+
+  const onModalClose = () => {
+    setIsModalVisible(false);
+  };
 
   // <TODO>If user !isPaired return this view</TODO>
   // return (
@@ -62,11 +74,17 @@ export default function Home() {
         />
       </View>
 
+
+
+      <InteractionPicker isVisible={isModalVisible} onClose={onModalClose}>
+        <InteractionList onSelect={setPickedInteraction} onCloseModal={onModalClose} />
+      </InteractionPicker>
+      
       <View style={styles.buttonContainer}>
-        <AppButton title="Interaktionen" onPress={() => setModalVisible(true)} />
+        <CircleButton onPress={onSendInteraction} />
       </View>
 
-      <InteractionModal visible={modalVisible} onClose={() => setModalVisible(false)} />
+      {/* <InteractionModal visible={modalVisible} onClose={() => setModalVisible(false)} /> */}
     </View>
   );
 }
@@ -96,6 +114,8 @@ const styles = StyleSheet.create({
     borderColor: '#25292e'
   },
   buttonContainer: {
-    marginBottom: 16,
+    marginTop: 20,
+    justifyContent: 'center',
+    alignItems: 'center'
   },
 });
