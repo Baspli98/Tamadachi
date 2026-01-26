@@ -6,20 +6,17 @@ import BackgroundPicker from '@/components/BackgroundPicker';
 import ScreenLayout from '@/components/ScreenLayout';
 
 export default function Background() {
-    const [background, setBackground] = useState<string | undefined>(undefined);
-
     return (
         <ScreenLayout>
 
             <View style={styles.container}>
-                <TouchableOpacity style={styles.back} onPress ={() => router.back()}>
+                <TouchableOpacity style={styles.back} onPress={() => router.back()}>
                     <Text style={styles.backText}>‹ Zurück</Text>
                 </TouchableOpacity>
-            
-                <BackgroundPicker
-                    currentBackground={background}
-                    onBackgroundChange={setBackground}
-                />
+
+                <View>
+                    <BackgroundPicker />
+                </View>
             </View>
         </ScreenLayout>
     );
@@ -31,6 +28,9 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         position: 'relative',
+    },
+    backgroundPicker: {
+        paddingTop: 1,
     },
     back: {
         position: 'absolute',

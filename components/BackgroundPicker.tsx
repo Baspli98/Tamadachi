@@ -1,15 +1,22 @@
 import * as ImagePicker from 'expo-image-picker';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Image, Modal, StyleSheet, Text, View } from 'react-native';
-import AppButton from './AppButton';
 
+import AppButton from '@/components/AppButton';
+import CircleButton from '@/components/CircleButton';
+import ImageViewer from '@/components/ImageViewer';
 type Props = {
     currentBackground?: string;
     onBackgroundChange: (uri: string) => void;
 };
 
-export default function BackgroundPicker({ currentBackground, onBackgroundChange }: Props) {
-    const [modalVisible, setModalVisible] = useState(false);
+const PlaceholderImage = require('@/assets/images/background-image.png');
+
+
+export default function BackgroundPicker() {
+    const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
+    const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
+    const imageRef = useRef<View>(null);
 
     const pickFromCamera = async () => {
         const { status } = await ImagePicker.requestCameraPermissionsAsync();
@@ -19,14 +26,37 @@ export default function BackgroundPicker({ currentBackground, onBackgroundChange
         };
 
         const result = await ImagePicker.launchCameraAsync({
-            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            mediaTypes: ['images'],
+            allowsEditing: true,
             quality: 1,
         });
 
         if (!result.canceled) {
-            onBackgroundChange(result.assets[0].uri);
-            setModalVisible(false);
+            setSelectedImage(result.assets[0].uri);
+            setIsModalVisible(false);
         }
+    };
+
+    const pickImageAsync = async () => {
+        let result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ['images'],
+            allowsEditing: true,
+            quality: 1,
+        });
+
+        if (!result.canceled) {
+            setSelectedImage(result.assets[0].uri);
+        } else {
+            alert('You did not select any image.');
+        }
+    };
+
+    const onAddImage = () => {
+        setIsModalVisible(true);
+    };
+
+    const onModalClose = () => {
+        setIsModalVisible(false);
     };
 
     const pickFromGallery = async () => {
@@ -36,35 +66,39 @@ export default function BackgroundPicker({ currentBackground, onBackgroundChange
             return;
         };
 
-        const result = await ImagePicker.launchImageLibraryAsync({
-            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        let result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ['images'],
+            allowsEditing: true,
             quality: 1,
         });
 
         if (!result.canceled) {
-            onBackgroundChange(result.assets[0].uri);
-            setModalVisible(false);
+            setSelectedImage(result.assets[0].uri);
+            setIsModalVisible(false);
         }
     };
 
     return (
         <View style={styles.container}>
-            <View style={styles.preview}>
+            <View ref={imageRef} collapsable={false} style={styles.preview}>
+                <ImageViewer imgSource={PlaceholderImage} selectedImage={selectedImage} />
+            </View>
+            {/* <View style={styles.preview}>
                 {currentBackground ? (
                     <Image source={{ uri: currentBackground }} style={styles.image} />
                 ) : (
                     <Text style={styles.placeholder}>Kein Hintergrund ausgewählt</Text>
                 )}
-            </View>
+            </View> */}
 
-            <AppButton title="Neues Hintergrundbild auswählen" onPress={() => setModalVisible(true)} />
+            <CircleButton onPress={onAddImage} />
 
-            <Modal visible={modalVisible} transparent animationType="slide">
+            <Modal visible={isModalVisible} transparent animationType="slide">
                 <View style={styles.modalOverlay}>
                     <View style={styles.modalContent}>
                         <AppButton title="Aus Galerie wählen" onPress={pickFromGallery} />
                         <AppButton title="Foto aufnehmen" onPress={pickFromCamera} />
-                        <AppButton title="Abbrechen" onPress={() => setModalVisible(false)} />
+                        <AppButton title="Abbrechen" onPress={onModalClose} />
                     </View>
                 </View>
             </Modal>
@@ -81,7 +115,7 @@ const styles = StyleSheet.create({
         width: '70%',
         aspectRatio: 9 / 16,
         maxHeight: 320,
-        marginBottom: 16,
+        marginBottom: 50,
         borderRadius: 12,
         backgroundColor: '#ccc',
         justifyContent: 'center',
