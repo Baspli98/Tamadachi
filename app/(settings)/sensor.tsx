@@ -1,51 +1,72 @@
 import ScreenLayout from '@/components/ScreenLayout';
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useCallback, useState } from 'react';
 import { Alert, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 
 export default function Sensoren() {
     const [gpsEnabled, setGpsEnabled] = useState(false);
     const [cameraEnabled, setCameraEnabled] = useState(false);
 
-    useEffect(() => {
-        (async () => {
-            const { status } = await Location.getForegroundPermissionsAsync();
-            setGpsEnabled(status === 'granted');
-        })();
-    }, []);
+    // Lädt App-interne Einstellungen
+    const loadSettings = async () => {
+        const storedGps = await AsyncStorage.getItem('gpsEnabled');
+        const storedCamera = await AsyncStorage.getItem('cameraEnabled');
+
+        setGpsEnabled(storedGps === 'true');
+        setCameraEnabled(storedCamera === 'true');
+    };
 
     useEffect(() => {
-        (async () => {
-            const { status } = await ImagePicker.getCameraPermissionsAsync();
-            setCameraEnabled(status === 'granted');
-        })();
+        loadSettings();
     }, []);
+
+    useFocusEffect(
+        useCallback(() => {
+            loadSettings();
+        }, [])
+    );
 
     const toggleGps = async (value: boolean) => {
-        if(value) {
+        if (value) {
             const { status } = await Location.requestForegroundPermissionsAsync();
-            if(status !== 'granted') {
-                Alert.alert('Berechtigung verweigert', 'Bitte erlaube den Zugriff auf den Standort in den Einstellungen.');
+
+            if (status !== 'granted') {
+                Alert.alert(
+                    'Berechtigung verweigert',
+                    'Bitte erlaube den Zugriff auf den Standort in den Geräteeinstellungen.'
+                );
                 return;
             }
+
+            await AsyncStorage.setItem('gpsEnabled', 'true');
             setGpsEnabled(true);
         } else {
+            await AsyncStorage.setItem('gpsEnabled', 'false');
             setGpsEnabled(false);
             Alert.alert('GPS deaktiviert', 'Die GPS-Nutzung wurde deaktiviert.');
         }
     };
 
     const toggleCamera = async (value: boolean) => {
-        if(value) {
+        if (value) {
             const { status } = await ImagePicker.requestCameraPermissionsAsync();
-            if(status !== 'granted') {
-                Alert.alert('Berechtigung verweigert', 'Bitte erlaube den Zugriff auf die Kamera in den Einstellungen.');
+
+            if (status !== 'granted') {
+                Alert.alert(
+                    'Berechtigung verweigert',
+                    'Bitte erlaube den Zugriff auf die Kamera in den Geräteeinstellungen.'
+                );
                 return;
             }
+
+            await AsyncStorage.setItem('cameraEnabled', 'true');
             setCameraEnabled(true);
         } else {
+            await AsyncStorage.setItem('cameraEnabled', 'false');
             setCameraEnabled(false);
             Alert.alert('Kamera deaktiviert', 'Die Kameranutzung wurde deaktiviert.');
         }
@@ -53,28 +74,28 @@ export default function Sensoren() {
 
     return (
         <ScreenLayout>
-            <TouchableOpacity style={styles.back} onPress ={() => router.back()}>
+            <TouchableOpacity style={styles.back} onPress={() => router.back()}>
                 <Text style={styles.backText}>‹ Zurück</Text>
             </TouchableOpacity>
 
             <View style={styles.content}>
-                <View style={styles.gpsContainer}>
+                <View style={styles.sensorContainer}>
                     <Text style={styles.label}>GPS Nutzung</Text>
                     <Switch
                         value={gpsEnabled}
                         onValueChange={toggleGps}
                         thumbColor={gpsEnabled ? '#007AFF' : '#f4f3f4'}
-                        trackColor={{ false: '#ccc', true: '#80cfff'}}
+                        trackColor={{ false: '#ccc', true: '#80cfff' }}
                     />
                 </View>
 
-                <View style={styles.gpsContainer}>
+                <View style={styles.sensorContainer}>
                     <Text style={styles.label}>Kamera Nutzung</Text>
                     <Switch
                         value={cameraEnabled}
                         onValueChange={toggleCamera}
                         thumbColor={cameraEnabled ? '#007AFF' : '#f4f3f4'}
-                        trackColor={{ false: '#ccc', true: '#80cfff'}}
+                        trackColor={{ false: '#ccc', true: '#80cfff' }}
                     />
                 </View>
             </View>
@@ -105,9 +126,8 @@ const styles = StyleSheet.create({
     },
     label: {
         fontSize: 18,
-        marginBottom: 8,
     },
-    gpsContainer: {
+    sensorContainer: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
