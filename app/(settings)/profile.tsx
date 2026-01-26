@@ -1,15 +1,41 @@
-import { router } from 'expo-router';
+import { router, useNavigation } from 'expo-router';
 import { StyleSheet, Text, TextInput, TouchableOpacity, Vibration, View } from 'react-native';
 
 import AppButton from '@/components/AppButton';
 import AppText from '@/components/AppText';
 import ScreenLayout from '@/components/ScreenLayout';
-import { auth } from '@/FirebaseConfig';
+import { auth, db } from '@/FirebaseConfig';
 
 import { Audio } from 'expo-av';
 import * as Haptics from 'expo-haptics';
+import { getDoc, doc } from 'firebase/firestore';
+import { useEffect, useState } from 'react';
 
 export default function Profile() {
+    const [userName, setUserName] = useState('');
+    const [email, setEmail] = useState('');
+    const navigation = useNavigation();
+
+    // useEffect(() => {
+    //     if (userName && userName !== 'me') {
+    //         navigation.setOptions({ title: `@${userName} - Pairing Code` });
+    //     }
+    // }, [userName]);
+
+    useEffect(() => {
+        const fetchUserData = async () => {
+            if (auth.currentUser) {
+                const userSnap = await getDoc(doc(db, 'users', auth.currentUser.uid));
+                if (userSnap.exists()) {
+                    const data = userSnap.data();
+                    setUserName(data.username);
+                    setEmail(data.email)
+                }
+            }
+        }
+        fetchUserData();
+    }, []);
+
     const handleSignOutFeedback = async () => {
         try {
             // vibration
@@ -34,26 +60,27 @@ export default function Profile() {
 
     return (
         <ScreenLayout>
-            <TouchableOpacity style={styles.back} onPress ={() => router.back()}>
+            <TouchableOpacity style={styles.back} onPress={() => router.back()}>
                 <Text style={styles.backText}>‹ Zurück</Text>
             </TouchableOpacity>
 
             <View style={styles.content}>
                 <View style={styles.name}>
-                    <AppText variant="title">Dein Name</AppText>
+                    <AppText variant="title">@{userName}</AppText>
                 </View>
 
                 <View style={styles.form}>
                     <TextInput
-                        placeholder="E-Mail Adresse ändern"
+                        placeholder={email}
                         style={styles.input}
+                        editable={false}
                     />
 
-                    <TextInput
+                    {/* <TextInput
                         placeholder="Passwort ändern"
                         secureTextEntry
                         style={styles.input}
-                    />
+                    /> */}
                 </View>
 
                 {/* spacer */}
