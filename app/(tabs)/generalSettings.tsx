@@ -15,7 +15,7 @@ export default function GeneralSettings() {
 
       <SettingsItem
         title="Verbindung verwalten"
-        onPress={() => router.push({ pathname: '/[userName]/codeGenerator', params: { userName: 'me', mode: 'settings' } })} // userName kann noch dynamisch werden
+        onPress={() => router.push({ pathname: '/[userName]/codeGenerator', params: { userName: 'me', mode: 'settings' } })}
       />
 
       <SettingsItem

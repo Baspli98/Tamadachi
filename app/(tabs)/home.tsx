@@ -7,13 +7,13 @@ import Avatar from '@/components//Avatar';
 import GPSMap from '@/components/GPSMap';
 
 import { Direction } from '@/constants/Directions';
-import { animationConfig, AnimationType } from '@/constants/Animations';
+import { AnimationType } from '@/constants/Animations';
 import { getRandomAnimationState } from '@/utils/randomizeAnimation';
 
 export default function Home() {
   const [modalVisible, setModalVisible] = useState(false);
   const [direction, setDirection] = useState<Direction>("down");
-  const [animation, setAnimation] = useState<AnimationType>("running");
+  const [animation, setAnimation] = useState<AnimationType>("standing");
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -22,26 +22,9 @@ export default function Home() {
 
     setAnimation(animation);
     setDirection(direction);
-
-    // Falls jumping oder falling → nur einmal abspielen
-    if (animation === "jumping" || animation === "falling") {
-      const config = animationConfig[animation];
-      const duration = (config.frameCount / config.fps) * 1000;
-
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-
-      timeoutRef.current = setTimeout(() => {
-        setAnimation("standing");
-      }, duration);
-    }
   };
 
-  // 🔁 Alle 15 Sekunden neue Animation
   useEffect(() => {
-    triggerRandomAnimation(); // direkt beim Start
-
     const interval = setInterval(() => {
       triggerRandomAnimation();
     }, 5000);

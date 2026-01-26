@@ -6,7 +6,6 @@ import {
     animationConfig,
 } from "@/constants/Animations";
 
-// Verwende die vorher skalierten Sprites
 const sprites = {
     walking: require("../assets/sprites/walking_spritesheet.png"),
     running: require("../assets/sprites/running_spritesheet.png"),
