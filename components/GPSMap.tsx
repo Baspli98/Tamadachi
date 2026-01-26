@@ -13,7 +13,6 @@ export default function GPSMap() {
     const checkPermissions = async () => {
         setLoading(true);
 
-        // 1️⃣ App-interne Freigabe prüfen
         const stored = await AsyncStorage.getItem('gpsEnabled');
         if (stored !== 'true') {
             setVisible(false);
@@ -22,7 +21,6 @@ export default function GPSMap() {
             return;
         }
 
-        // 2️⃣ System-Permission prüfen
         const { status } = await Location.getForegroundPermissionsAsync();
         if (status !== 'granted') {
             setVisible(false);
@@ -31,7 +29,6 @@ export default function GPSMap() {
             return;
         }
 
-        // 3️⃣ Position holen
         const location = await Location.getCurrentPositionAsync({});
 
         setRegion({
@@ -45,12 +42,10 @@ export default function GPSMap() {
         setLoading(false);
     };
 
-    // Beim ersten Mount
     useEffect(() => {
         checkPermissions();
     }, []);
 
-    // Wenn Screen wieder fokussiert wird
     useFocusEffect(
         useCallback(() => {
             checkPermissions();
