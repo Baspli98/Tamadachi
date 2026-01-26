@@ -9,11 +9,10 @@ export default function SettingsLayout() {
         headerShown: true,
       }}
     >
-      <Stack.Screen name="profile" options={{ title: "Profil" }} />
-      <Stack.Screen name="connection" options={{ title: "Verbindung verwalten" }} />
-      <Stack.Screen name="background" options={{ title: "Hintergrund Einstellungen" }} />
-      <Stack.Screen name="sensor" options={{ title: "Sensoren" }} />
-      <Stack.Screen name="impressum" options={{ title: "Impressum" }} />
+      <Stack.Screen name="profile" options={{ title: "Profil", headerShown: false }} />
+      <Stack.Screen name="background" options={{ title: "Hintergrund Einstellungen", headerShown: false }} />
+      <Stack.Screen name="sensor" options={{ title: "Sensoren", headerShown: false }} />
+      <Stack.Screen name="impressum" options={{ title: "Impressum", headerShown: false }} />
     </Stack>
   );
 }
