@@ -77,7 +77,7 @@ export default function CodeGenerator() {
 
       {isSetup && (
         <View style={styles.bottom}>
-          <AppButton title="Weiter zum Homescreen" onPress={() => router.replace('/(tabs)/home')}
+          <AppButton title="Weiter zum Homescreen" onPress={() => router.replace('/home')}
           />
         </View>
       )}

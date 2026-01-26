@@ -11,7 +11,6 @@ export default function Sensoren() {
     const [gpsEnabled, setGpsEnabled] = useState(false);
     const [cameraEnabled, setCameraEnabled] = useState(false);
 
-    // Lädt App-interne Einstellungen
     const loadSettings = async () => {
         const storedGps = await AsyncStorage.getItem('gpsEnabled');
         const storedCamera = await AsyncStorage.getItem('cameraEnabled');
